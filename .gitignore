@@ -1,0 +1,11 @@
+# Never publish private data or local junk
+Dream-Savings-Backup-*.json
+*backup*.json
+.env
+.env.*
+*.pem
+*.key
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
