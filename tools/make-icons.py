@@ -1,4 +1,4 @@
-"""Generate the app icons (original artwork: a gold savings ring around a small keyboard).
+"""Generate the app icons (original artwork: a gold savings ring around a neutral star).
 Run:  python3 tools/make-icons.py      (needs Python Playwright + Chromium; only for regenerating icons)
 """
 import os, math
@@ -10,16 +10,14 @@ R = 170
 CIRC = 2 * math.pi * R
 
 def art(scale=1.0):
-    keys = "".join(
-        f'<rect x="{b-13}" y="194" width="26" height="76" rx="5" fill="{FOREST}"/>' for b in (196, 236, 316)
-    )
-    seps = "".join(f'<line x1="{x}" y1="270" x2="{x}" y2="318" stroke="{FOREST}" stroke-width="4"/>' for x in (196, 236, 276, 316))
+    # A neutral four-point star ("dream") inside a gold progress ring. No object tied to any one goal.
+    star = ("M256 150 C262 220 292 250 362 256 C292 262 262 292 256 362 "
+            "C250 292 220 262 150 256 C220 250 250 220 256 150 Z")
     return f'''<g transform="translate(256 256) scale({scale}) translate(-256 -256)">
   <circle cx="256" cy="256" r="{R}" fill="none" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="30"/>
   <circle cx="256" cy="256" r="{R}" fill="none" stroke="{GOLD}" stroke-width="30" stroke-linecap="round"
           stroke-dasharray="{CIRC*0.72:.2f} {CIRC:.2f}" transform="rotate(-90 256 256)"/>
-  <rect x="156" y="194" width="200" height="124" rx="16" fill="{CREAM}"/>
-  {seps}{keys}
+  <path d="{star}" fill="{CREAM}"/>
 </g>'''
 
 def svg(size, rx, scale=1.0):

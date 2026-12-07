@@ -17,7 +17,7 @@
  */
 'use strict';
 
-const BUILD = '4f5471c5326f';
+const BUILD = 'a02a7fc759d1';
 const CACHE_PREFIX = 'dream-savings-app-';
 const CACHE_NAME = CACHE_PREFIX + BUILD;
 
